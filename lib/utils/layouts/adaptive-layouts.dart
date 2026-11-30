@@ -1,3 +1,4 @@
+import 'package:elevate/utils/size-config.dart';
 import 'package:flutter/material.dart';
 
 class AdaptiveLayout extends StatelessWidget {
@@ -9,9 +10,10 @@ class AdaptiveLayout extends StatelessWidget {
   final WidgetBuilder mobileLayout, tabletLayout;
   @override
   Widget build(BuildContext context) {
+    SizeConfig.init(context);
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        if (constraints.maxWidth < 800) {
+        if (constraints.maxWidth < SizeConfig.mobile) {
           return mobileLayout(context);
         } else {
           return tabletLayout(context);
