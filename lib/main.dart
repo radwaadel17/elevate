@@ -1,5 +1,6 @@
 
 import 'package:device_preview/device_preview.dart';
+import 'package:elevate/home/presentation/views/home-view.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -16,11 +17,7 @@ class ElevateTask extends StatelessWidget {
       locale: DevicePreview.locale(context),
       builder: DevicePreview.appBuilder,
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        body: const Center(
-          child: Text('Welcome to Elevate Task!'),
-        ),
-      )
+      home: HomeView(),
     );
   }
 }
