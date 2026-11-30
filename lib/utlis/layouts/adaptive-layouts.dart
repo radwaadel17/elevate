@@ -5,9 +5,8 @@ class AdaptiveLayout extends StatelessWidget {
     super.key,
     required this.mobileLayout,
     required this.tabletLayout,
-    required this.desktopLayout,
   });
-  final WidgetBuilder mobileLayout, tabletLayout, desktopLayout;
+  final WidgetBuilder mobileLayout, tabletLayout;
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
