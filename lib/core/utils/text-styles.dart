@@ -1,5 +1,5 @@
-import 'package:elevate/utils/app-colors.dart';
-import 'package:elevate/utils/size-config.dart';
+import 'package:elevate/core/utils/app-colors.dart';
+import 'package:elevate/core/utils/size-config.dart';
 import 'package:flutter/material.dart';
 
 

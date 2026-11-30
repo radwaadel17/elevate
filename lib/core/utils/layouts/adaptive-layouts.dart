@@ -1,4 +1,4 @@
-import 'package:elevate/utils/size-config.dart';
+import 'package:elevate/core/utils/size-config.dart';
 import 'package:flutter/material.dart';
 
 class AdaptiveLayout extends StatelessWidget {

@@ -1,6 +1,6 @@
-import 'package:elevate/utils/layouts/adaptive-layouts.dart';
-import 'package:elevate/utils/layouts/mobile-layout.dart';
-import 'package:elevate/utils/layouts/tablet-layout.dart';
+import 'package:elevate/core/utils/layouts/adaptive-layouts.dart';
+import 'package:elevate/core/utils/layouts/mobile-layout.dart';
+import 'package:elevate/core/utils/layouts/tablet-layout.dart';
 import 'package:flutter/material.dart';
 
 class HomeView extends StatelessWidget {
