@@ -1,3 +1,4 @@
+import 'package:elevate/core/utils/assets.dart';
 import 'package:elevate/home/data/models/rating-model.dart';
 
 class ProductModel {
@@ -5,7 +6,7 @@ class ProductModel {
   final String title;
   final double price;
   final String description;
-  final String category;
+  final String? category;
   final String image;
   final RatingModel rating;
 
@@ -14,7 +15,7 @@ class ProductModel {
     required this.title,
     required this.price,
     required this.description,
-    required this.category,
+    this.category,
     required this.image,
     required this.rating,
   });
@@ -53,7 +54,7 @@ class ProductModel {
       price: 1200.0,
       description: 'Nike shoes flexible for running and daily use',
       category: 'shoes',
-      image: '',
+      image: Assets.assetsImagesTest,
       rating: RatingModel(rate: 4.5, count: 100),
     );
   }

@@ -21,10 +21,18 @@ abstract class AppTextStyles {
       color: AppColors.darkText,
     );
   }
+   static TextStyle textStyle13Regular(BuildContext context) {
+    return TextStyle(
+      fontSize: getResponsiveFontSize(context, fontSize: 13),
+      fontWeight: FontWeight.w400,
+      color: AppColors.darkText,
+    );
+  }
+
 
   static TextStyle textStyle11RegularLineThrough(BuildContext context) {
     return TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 11),
+      fontSize: getResponsiveFontSize(context, fontSize: 14),
       fontWeight: FontWeight.w400,
       color: AppColors.oldPriceText,
       decoration: TextDecoration.lineThrough,
