@@ -22,8 +22,7 @@ class ProductItem extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          Positioned(top: 10, right: 10, child: AddFavWidget()),
-          Positioned(bottom: 10, right: 10, child: AddWidget()),
+          
           Column(
             children: [
               Expanded(
@@ -44,12 +43,15 @@ class ProductItem extends StatelessWidget {
                       ),
                       SizedBox(height: 5),
                       Review(review: productModel.rating.rate.toString()),
+                      
                     ],
                   ),
                 ),
               ),
             ],
           ),
+          Positioned(top: 10, right: 10, child: AddFavWidget()),
+          Positioned(bottom: 10, right: 10, child: AddWidget()),
         ],
       ),
     );
