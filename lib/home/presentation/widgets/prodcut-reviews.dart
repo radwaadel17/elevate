@@ -11,7 +11,7 @@ class Review extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Text("Review (4.8)",style: AppTextStyles.textStyle13Regular(context),),
+        Text("Review ($review)",style: AppTextStyles.textStyle13Regular(context),),
         SizedBox(width: 5,) ,
         Icon(Icons.star,color: AppColors.star,size: 24,),
       ],

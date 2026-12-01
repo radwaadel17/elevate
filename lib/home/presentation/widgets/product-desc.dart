@@ -9,7 +9,7 @@ class ProductDescription extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Flexible(
-      child: Text("Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve, your everyday",style: 
+      child: Text(description,style: 
       AppTextStyles.textStyle14Regular(context),
       overflow: TextOverflow.ellipsis,
       maxLines: 1,));

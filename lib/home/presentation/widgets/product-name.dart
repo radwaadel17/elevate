@@ -10,7 +10,7 @@ class ProductName extends StatelessWidget {
   Widget build(BuildContext context) {
     return Flexible(child: Text(
       
-      "Mens Cotton Jacket",style: AppTextStyles.textStyle14Regular(context),
+      name,style: AppTextStyles.textStyle14Regular(context),
       overflow: TextOverflow.ellipsis,));
   }
 }

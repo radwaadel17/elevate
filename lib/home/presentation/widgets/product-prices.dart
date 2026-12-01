@@ -11,9 +11,9 @@ class Prices extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Text("\$100 EGP",style: AppTextStyles.textStyle14Regular(context),),
+        Text("\$${newPrice.toStringAsFixed(2)} EGP",style: AppTextStyles.textStyle14Regular(context),),
         SizedBox(width: 15,),
-        Text("\$80 EGP",style: AppTextStyles.textStyle11RegularLineThrough(context),),
+        Text("\$${oldPrice.toStringAsFixed(2)} EGP",style: AppTextStyles.textStyle11RegularLineThrough(context),),
       ],
     );
   }
