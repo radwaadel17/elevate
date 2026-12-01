@@ -1,1 +1,2 @@
-const baseApiUrl = 'https://fakestoreapi.com/products';
+const String baseApiUrl = 'https://fakestoreapi.com/';
+const String productsEndPoint = 'products';
