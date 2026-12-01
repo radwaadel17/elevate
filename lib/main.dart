@@ -19,6 +19,9 @@ class ElevateTask extends StatelessWidget {
       builder: DevicePreview.appBuilder,
       debugShowCheckedModeBanner: false,
       home: HomeView(),
+      theme: ThemeData(
+       scaffoldBackgroundColor: Colors.white,
+      )
     );
   }
 }
