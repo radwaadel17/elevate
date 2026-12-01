@@ -6,8 +6,10 @@ class AdaptiveLayout extends StatelessWidget {
     super.key,
     required this.mobileLayout,
     required this.tabletLayout,
+    required this.bigTabletLayout,
+
   });
-  final WidgetBuilder mobileLayout, tabletLayout;
+  final WidgetBuilder mobileLayout, tabletLayout , bigTabletLayout;
   @override
   Widget build(BuildContext context) {
     SizeConfig.init(context);
@@ -15,9 +17,12 @@ class AdaptiveLayout extends StatelessWidget {
       builder: (BuildContext context, BoxConstraints constraints) {
         if (constraints.maxWidth < SizeConfig.mobile) {
           return mobileLayout(context);
-        } else {
+        } else if (constraints.maxWidth < SizeConfig.tablet) {
           return tabletLayout(context);
         } 
+        else {
+          return bigTabletLayout(context);
+        }
       },
     );
   }

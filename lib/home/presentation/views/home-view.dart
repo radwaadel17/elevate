@@ -1,5 +1,6 @@
 import 'package:elevate/core/services/service-locator.dart';
 import 'package:elevate/core/utils/layouts/adaptive-layouts.dart';
+import 'package:elevate/core/utils/layouts/big-tablet-layout.dart';
 import 'package:elevate/core/utils/layouts/mobile-layout.dart';
 import 'package:elevate/core/utils/layouts/tablet-layout.dart';
 import 'package:elevate/home/presentation/manager/cubits/product-cubit.dart';
@@ -16,6 +17,7 @@ class HomeView extends StatelessWidget {
       child: AdaptiveLayout(
         mobileLayout: (context) => const MobileLayout(),
         tabletLayout: (context) => const TabletLayout(),
+        bigTabletLayout: (context) => const BigTabletLayout()
       ),
     );
   }

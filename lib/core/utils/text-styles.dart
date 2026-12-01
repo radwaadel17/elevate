@@ -53,7 +53,9 @@ double getScaleFactor(context) {
   double width = SizeConfig.screenWidth;
   if (width < SizeConfig.tablet) {
     return width / 400;
-  } else  {
-    return width / 1000;
+  } else if (width < SizeConfig.tablet) {
+    return width / 800;
+  } else {
+    return width / 1100;
   }
 } 

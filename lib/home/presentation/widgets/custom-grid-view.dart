@@ -34,8 +34,8 @@ class CustomGridView extends StatelessWidget {
         return Skeletonizer(
           enabled: isLoading,
           child: GridView.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
+            gridDelegate:  SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: crossAxisCount,
               childAspectRatio: 0.7,
             ),
             itemCount: products.length,
