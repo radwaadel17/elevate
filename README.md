@@ -1,68 +1,133 @@
-# Elevate Flutter Task – Products App
+<div align="center">
 
-A responsive and adaptive Flutter application that fetches and displays a catalog of products from the [Fake Store API](https://fakestoreapi.com/products), built using **Clean Architecture**, **Cubit (BLoC)** state management, **Repository Pattern**, and **Dependency Injection (`get_it`)**.
+# 🛍️ Elevate Products App
 
-## Features
+**A responsive, adaptive Flutter e-commerce catalog powered by Clean Architecture, Cubit, and Dependency Injection.**
 
-- **Product Listing:** Displays products in a structured grid view with product image, title, description, price (including discounted price styling), rating, and action buttons.
-- **Adaptive & Responsive UI:** Dedicated layouts for **Mobile** and **Tablet** viewports via an `AdaptiveLayout` wrapper.
-- **State Handling:** Handles loading, success, and error states cleanly, featuring skeleton loading placeholders using `Skeletonizer`.
-- **Error Handling:** Centralized API error handling mapping `Dio` exceptions to structured failure messages.
+[![Flutter](https://img.shields.io/badge/Flutter-Framework-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-Language-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
+[![Architecture](https://img.shields.io/badge/Architecture-Clean_Architecture-2EA44F?style=for-the-badge)]()
+[![State Management](https://img.shields.io/badge/State_Management-Cubit-00B4D8?style=for-the-badge)]()
+[![DI](https://img.shields.io/badge/DI-GetIt-6F42C1?style=for-the-badge)]()
 
-## Architecture
+</div>
 
-The project follows **Clean Architecture** principles to ensure separation of concerns, scalability, and maintainability:
+---
+
+## 📌 Overview
+
+**Elevate Products App** is a Flutter application built as part of the Elevate technical assessment. It consumes the [Fake Store API](https://fakestoreapi.com/products) to display a clean, structured product catalog with a strong focus on **scalable architecture**, **UI fidelity**, **adaptive layouts across screen sizes**, and **resilient error handling**.
+
+---
+
+## ✨ Key Features
+
+- **Structured Product Catalog:** Grid-based product cards displaying product imagery, title, description, active & discounted price formatting, ratings, and quick-action controls.
+- **Multi-Breakpoint Adaptive UI:** Dedicated layouts for **Mobile**, **Tablet**, and **Large Tablet (e.g., iPad Pro 12.9")** using `LayoutBuilder`, `SizeConfig`, and dynamic typography scaling.
+- **Smooth Loading Experience:** Skeleton placeholders powered by `Skeletonizer` during asynchronous API fetches.
+- **Centralized Error Handling:** Maps `Dio` networking exceptions into structured `Failure` models to surface clear, user-friendly error states.
+- **Decoupled & Testable Codebase:** Strict separation of layers following Clean Architecture, Repository Pattern, and Service Locator DI.
+
+---
+
+## 🏛️ Architecture & Data Flow
+
+The application adheres to **Clean Architecture** combined with **MVVM / Cubit** to keep business logic independent from UI and networking details.
+
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│                             DATA FLOW                                   │
+└─────────────────────────────────────────────────────────────────────────┘
+
+  UI (HomeView) ──▶ ProductCubit ──▶ Repo (Domain Contract)
+                                           │
+                                           ▼
+  Fake Store API ◀── ApiServices (Dio) ◀── RemoteDataSource ◀── RepoImpl
+```
+
+### 📂 Folder Structure
 
 ```text
 lib/
 ├── core/
-│   ├── errors/          # Failure & exception handling
-│   ├── services/        # API service (Dio) & Service Locator (get_it)
-│   └── utils/           # Constants, styles, assets, and adaptive layouts
+│   ├── errors/            # Failure models & DioException mapping
+│   ├── services/          # ApiServices (Dio) & Service Locator (get_it)
+│   └── utils/             # Constants, styles, assets, SizeConfig & AdaptiveLayout
 └── home/
     ├── data/
-    │   ├── data_sources/ # RemoteDataSource interface & implementation
-    │   ├── models/       # ProductModel JSON serialization
-    │   └── repos/        # RepoImplementation
+    │   ├── data_sources/  # RemoteDataSource contract & implementation
+    │   ├── models/        # ProductModel JSON serialization
+    │   └── repos/         # RepoImplementation
     ├── domain/
-    │   └── repos/        # Abstract Repo contract
+    │   └── repos/         # Abstract Repo interface
     └── presentation/
-        ├── manager/      # ProductCubit & ProductState
-        └── views/        # HomeView & reusable UI widgets
+        ├── manager/       # ProductCubit & ProductState
+        └── views/         # HomeView, adaptive layouts & reusable widgets
 ```
 
-### Architectural Patterns Used
-- **Clean Architecture:** Strict separation between `Data`, `Domain`, and `Presentation` layers.
-- **Repository Pattern:** Abstracts the remote data source behind a domain repository contract (`Repo` / `RepoImplementation`).
-- **State Management (BLoC / Cubit):** Unidirectional state flow managed by `ProductCubit` and consumed via `BlocBuilder`.
-- **Dependency Injection:** Managed through `get_it` with `LazySingleton` registrations for networking/data layers and `Factory` registration for `ProductCubit`.
+### 🧩 Design Patterns Applied
 
-## Tech Stack & Packages
+| Pattern | Implementation Details |
+| :--- | :--- |
+| **Clean Architecture** | Separates the codebase into `Data`, `Domain`, and `Presentation` layers with clear dependency boundaries. |
+| **Repository Pattern** | Abstracts remote API calls behind an abstract `Repo` contract implemented by `RepoImplementation`. |
+| **BLoC / Cubit** | Unidirectional state flow via `ProductCubit` emitting explicit loading, success, and failure states. |
+| **Dependency Injection** | Managed via `get_it` using `LazySingleton` for networking/data layers and `Factory` for `ProductCubit`. |
 
-- **Flutter & Dart**
-- **`flutter_bloc`** – State management (Cubit)
-- **`dio`** – HTTP client for REST API integration
-- **`get_it`** – Dependency injection (Service Locator)
-- **`skeletonizer`** – Loading state shimmer/skeleton UI
+---
 
-## API Endpoint
+## 📱 Responsive & Adaptive Strategy
 
-- **GET** `https://fakestoreapi.com/products`
+The UI adapts seamlessly across screen widths through a custom `AdaptiveLayout` wrapper paired with `SizeConfig` breakpoints and dynamic font scaling (`getScaleFactor`):
 
-## Getting Started
+| Viewport | Breakpoint (`maxWidth`) | Layout Target |
+| :--- | :--- | :--- |
+| **Mobile** | `< 600px` | `mobileLayout` |
+| **Tablet** | `600px – 899px` | `tabletLayout` |
+| **Large Tablet / Wide** | `≥ 900px` | `bigTabletLayout` |
 
-1. **Clone the repository:**
+---
+
+## 🛠️ Tech Stack & Packages
+
+| Category | Package / Tool | Purpose |
+| :--- | :--- | :--- |
+| **Framework** | Flutter & Dart | Cross-platform UI & application logic |
+| **State Management** | `flutter_bloc` | Predictable state handling via `Cubit` |
+| **Networking** | `dio` | REST API client & interceptable error handling |
+| **Dependency Injection** | `get_it` | Service locator for decoupled dependencies |
+| **Loading UI** | `skeletonizer` | Shimmer/skeleton placeholders during data loading |
+
+---
+
+## 🌐 API Reference
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `https://fakestoreapi.com/products` | Fetches the complete list of products |
+
+---
+
+## 🚀 Getting Started
+
+1. **Clone the repository**
    ```bash
    git clone <your-repo-url>
    cd <your-repo-folder>
    ```
 
-2. **Install dependencies:**
+2. **Install dependencies**
    ```bash
    flutter pub get
    ```
 
-3. **Run the application:**
+3. **Run the application**
    ```bash
    flutter run
    ```
+
+---
+
+<div align="center">
+  Developed by <strong>Radwa Adel</strong>
+</div>
