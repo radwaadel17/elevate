@@ -28,7 +28,7 @@ class ProductItem extends StatelessWidget {
                  Expanded(
                   child: Image.network(
                     productModel.image,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.contain,
                   ),
                 ), 
                 Expanded(
