@@ -32,11 +32,11 @@ abstract class AppTextStyles {
 
   static TextStyle textStyle11RegularLineThrough(BuildContext context) {
     return TextStyle(
-      fontSize: getResponsiveFontSize(context, fontSize: 14),
+      fontSize: getResponsiveFontSize(context, fontSize: 11),
       fontWeight: FontWeight.w400,
-      color: AppColors.oldPriceText,
+      color: AppColors.primary,
       decoration: TextDecoration.lineThrough,
-      decorationColor: AppColors.oldPriceText,
+  
     );
   }
 }

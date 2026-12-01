@@ -10,49 +10,52 @@ import 'package:elevate/home/presentation/widgets/product-prices.dart';
 import 'package:flutter/material.dart';
 
 class ProductItem extends StatelessWidget {
-  const ProductItem({super.key, required this.productModel});
+  const ProductItem({required this.productModel, super.key});
   final ProductModel productModel;
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: AppColors.white,
-        border: Border.all(color: AppColors.cardBorder),
-      ),
-      child: Stack(
-        children: [
-          
-          Column(
-            children: [
-              Expanded(
-                child: Image.asset(Assets.assetsImagesTest, fit: BoxFit.cover),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ProductName(name: productModel.title),
-                      ProductDescription(description: productModel.description),
-                      SizedBox(height: 5),
-                      Prices(
-                        oldPrice: productModel.price,
-                        newPrice: productModel.price * 0.8,
-                      ),
-                      SizedBox(height: 5),
-                      Review(review: productModel.rating.rate.toString()),
-                      
-                    ],
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: AppColors.white,
+          border: Border.all(color: AppColors.cardBorder),
+        ),
+        child: Stack(
+          children: [
+            
+            Column(
+              children: [
+                Expanded(
+                  child: Image.asset(Assets.assetsImagesTest, fit: BoxFit.cover),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ProductName(name: productModel.title),
+                        ProductDescription(description: productModel.description),
+                        SizedBox(height: 5),
+                        Prices(
+                          oldPrice: productModel.price,
+                          newPrice: productModel.price * 0.8,
+                        ),
+                        SizedBox(height: 5),
+                        Review(review: productModel.rating.rate.toString()),
+                        
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          Positioned(top: 10, right: 10, child: AddFavWidget()),
-          Positioned(bottom: 10, right: 10, child: AddWidget()),
-        ],
+              ],
+            ),
+            Positioned(top: 10, right: 10, child: AddFavWidget()),
+            Positioned(bottom: 10, right: 10, child: AddWidget()),
+          ],
+        ),
       ),
     );
   }

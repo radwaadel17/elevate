@@ -9,12 +9,18 @@ class Prices extends StatelessWidget {
   final double newPrice ;
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Text("\$${newPrice.toStringAsFixed(2)} EGP",style: AppTextStyles.textStyle14Regular(context),),
-        SizedBox(width: 15,),
-        Text("\$${oldPrice.toStringAsFixed(2)} EGP",style: AppTextStyles.textStyle11RegularLineThrough(context),),
-      ],
+    return Expanded(
+      child: Row(
+        children: [
+          Text("\$${newPrice.toStringAsFixed(2)} EGP",style: AppTextStyles.textStyle14Regular(context),),
+          SizedBox(width: 5,),
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text("\$${oldPrice.toStringAsFixed(2)} EGP",style: AppTextStyles.textStyle11RegularLineThrough(context),)),
+          ),
+        ],
+      ),
     );
   }
 }
