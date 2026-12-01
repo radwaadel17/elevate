@@ -3,6 +3,7 @@ import 'package:elevate/core/utils/constants.dart';
 import 'package:elevate/home/data/models/product-model.dart';
 
 abstract class RemoteDataSource {
+  
   Future<List<ProductModel>> getProductsData();
 }
 

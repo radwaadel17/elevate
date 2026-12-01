@@ -1,12 +1,17 @@
 
 import 'package:device_preview/device_preview.dart';
+import 'package:elevate/core/services/service-locator.dart';
 import 'package:elevate/home/presentation/views/home-view.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-void main() => runApp(
+void main(){
+  setup();
+  runApp(
   DevicePreview(enabled: !kReleaseMode, builder: (context) =>ElevateTask()),
 );
+
+}
 class ElevateTask extends StatelessWidget {
   const ElevateTask({super.key});
   @override
