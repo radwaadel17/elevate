@@ -13,7 +13,7 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ProductCubit(getIt<RepoImplementation>()),
+      create: (context) => ProductCubit(getIt<RepoImplementation>())..getProducts(),
       child: AdaptiveLayout(
         mobileLayout: (context) => const MobileLayout(),
         tabletLayout: (context) => const TabletLayout(),
