@@ -1,5 +1,4 @@
 import 'package:elevate/core/utils/app-colors.dart';
-import 'package:elevate/core/utils/assets.dart';
 import 'package:elevate/home/data/models/product-model.dart';
 import 'package:elevate/home/presentation/widgets/add-container.dart';
 import 'package:elevate/home/presentation/widgets/add-fav.dart';
@@ -27,8 +26,8 @@ class ProductItem extends StatelessWidget {
             Column(
               children: [
                 Expanded(
-                  child: Image.asset(
-                    Assets.assetsImagesTest,
+                  child: Image.network(
+                    productModel.image,
                     fit: BoxFit.cover,
                   ),
                 ),
