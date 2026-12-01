@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:elevate/core/services/api-service.dart';
-import 'package:elevate/core/utils/constants.dart';
 import 'package:elevate/home/data/data%20sources/remote-data-source.dart';
 import 'package:elevate/home/data/repos/repo-implementation.dart';
 import 'package:elevate/home/domain/repos/repo.dart';
@@ -13,10 +12,6 @@ void setup() {
  
   getIt.registerLazySingleton<Dio>(
     () => Dio(
-      BaseOptions(
-        baseUrl: baseApiUrl,
-        receiveDataWhenStatusError: true,
-      ),
     ),
   );
 

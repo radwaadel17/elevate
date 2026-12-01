@@ -25,12 +25,12 @@ class ProductItem extends StatelessWidget {
           children: [
             Column(
               children: [
-                Expanded(
+                 Expanded(
                   child: Image.network(
                     productModel.image,
                     fit: BoxFit.cover,
                   ),
-                ),
+                ), 
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
