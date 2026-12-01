@@ -24,20 +24,25 @@ class ProductItem extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            
             Column(
               children: [
                 Expanded(
-                  child: Image.asset(Assets.assetsImagesTest, fit: BoxFit.cover),
+                  child: Image.asset(
+                    Assets.assetsImagesTest,
+                    fit: BoxFit.cover,
+                  ),
                 ),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         ProductName(name: productModel.title),
-                        ProductDescription(description: productModel.description),
+                        ProductDescription(
+                          description: productModel.description,
+                        ),
                         SizedBox(height: 5),
                         Prices(
                           oldPrice: productModel.price,
@@ -45,7 +50,6 @@ class ProductItem extends StatelessWidget {
                         ),
                         SizedBox(height: 5),
                         Review(review: productModel.rating.rate.toString()),
-                        
                       ],
                     ),
                   ),
